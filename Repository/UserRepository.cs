@@ -46,19 +46,92 @@ namespace HotelBookingApp.Repository
             catch (Exception ex) { return null; }    
         }
 
-        public Task<GetUserDto> DeleteUser(Guid id)
+        public async Task<bool> DeleteUser(Guid id)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var user= await _bookingContext.Users.FindAsync(id);
+                if(user is null)
+                {
+                    return false;
+                }
+                _bookingContext.Users.Remove(user);
+                await _bookingContext.SaveChangesAsync();
+                return true;
+            }
+            catch (Exception ex) 
+            {
+                return false;
+            }
         }
 
-        public Task<GetUserDto> GetAllUsers()
+        public async Task<List<GetUserDto>> GetAllUsers()
         {
-            throw new NotImplementedException();
+            try
+            {
+                var users = await _bookingContext.Users.Select(u => new GetUserDto
+                {
+                    Name = u.Name,
+                    Email = u.Email,
+                    PhoneNo = u.PhoneNo
+                }).ToListAsync();
+                if (users.Count == 0) 
+                {
+                    return null;
+                }
+                return users; 
+            }
+            catch (Exception ex) 
+            {
+                return null;
+            }
         }
 
-        public Task<GetUserDto> GetUserByIdAsync(Guid id)
+        public async Task<GetUserDto> GetUserByIdAsync(Guid id)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var user = await _bookingContext.Users.FindAsync(id);
+                if(user is null)
+                {
+                    return null;
+                }
+                var response = new GetUserDto
+                {
+                    Name= user.Name,
+                    Email= user.Email,
+                    PhoneNo= user.PhoneNo
+                };
+                return response;
+            }
+            catch (Exception ex) 
+            {
+                return null;    
+            }
+        }
+
+        public async Task<GetUserDto> UpdateUserAsync(CreateUserDto userDetails, Guid id)
+        {
+            try
+            {
+                var user = await _bookingContext.Users.FindAsync(id);
+                if (user is null) 
+                {
+                    return null;
+                }
+                
+                var user = new User
+                {
+                    Name = userDetails.Name,
+                    Email = userDetails.Email,
+                    PhoneNo = userDetails.PhoneNo,
+                };
+                user.Name ?? userDetails.Name = user.Name;
+            }
+            catch (Exception ex) 
+            {
+            
+            }
         }
     }
 }

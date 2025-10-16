@@ -1,4 +1,6 @@
 ﻿using HotelBookingApp.DTOs;
+using HotelBookingApp.Models;
+using Microsoft.Extensions.Configuration.UserSecrets;
 
 namespace HotelBookingApp.Interfaces
 {
@@ -8,7 +10,8 @@ namespace HotelBookingApp.Interfaces
 
         Task<GetUserDto> CreateUserAsync (CreateUserDto userDetails);
         Task<GetUserDto>  GetUserByIdAsync (Guid id);
-        Task<GetUserDto> GetAllUsers();
-        Task<GetUserDto> DeleteUser(Guid id);
+        Task<List<GetUserDto>> GetAllUsers();
+        Task<GetUserDto> UpdateUserAsync(CreateUserDto userDetails, Guid id);
+        Task<bool> DeleteUser(Guid id);
     }
 }
